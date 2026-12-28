@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>366 — L’Histoire, jour après jour</title>
+<meta name="description" content="Explore les événements et les personnalités de chaque jour de l’année dans 366, une éphéméride historique sur iPhone.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="./">366<span>.</span></a><nav><a href="#decouvrir">L’application</a><a href="assistance.html">Assistance</a></nav></header>
+<main>
+<section class="hero">
+<div class="intro">
+<p class="kicker">Éphéméride historique · iPhone</p>
+<h1>L’Histoire,<br><em>jour après jour.</em></h1>
+<p class="lead">Que s’est-il passé le jour de ton anniversaire ? Explore les événements et les personnalités qui ont marqué cette date, siècle après siècle.</p>
+<a class="cta" href="mailto:366.ephemeride@gmail.com?subject=Invitation%20TestFlight%20pour%20366">Demander une invitation <span aria-hidden="true">↗</span></a>
+<small>Bêta sur TestFlight · iOS 26 ou version ultérieure</small>
+</div>
+<div class="stage">
+<div class="ring" aria-hidden="true"></div>
+<div class="phone"><img id="screen" src="images/01-Accueil.png" width="1320" height="2868" alt="Accueil de 366 avec la découverte des rayons X le 28 décembre 1895"></div>
+</div>
+</section>
+<section id="decouvrir" aria-label="Captures de l’application">
+<div id="controls" hidden><button aria-pressed="true">Accueil</button><button aria-pressed="false">Calendrier</button><button aria-pressed="false">Grades</button><button aria-pressed="false">Article</button></div>
+<p class="kicker">À la une · 28 décembre 1895</p>
+<h2>Un jour, deux découvertes.</h2>
+<p class="lead">À Paris, les frères Lumière organisent une projection publique payante. Le même jour, Wilhelm Röntgen présente ses travaux sur les rayons X. Dans 366, une seule date ouvre plusieurs histoires.</p>
+<div class="features">
+<article><b>01</b><h3>Choisis une date</h3><p>Parcours le calendrier, retrouve les événements du jour et découvre qui est né ce jour-là.</p></article>
+<article><b>02</b><h3>Remonte à la source</h3><p>Ouvre une fiche pour en savoir plus et poursuis ta lecture sur Wikipédia en français.</p></article>
+<article><b>03</b><h3>Crée ton rituel</h3><p>Choisis l’heure de ton rappel si tu le souhaites. Chaque jour de visite rapporte un point. Toutes les rubriques sont accessibles dès le départ.</p></article>
+</div>
+</section>
+<section class="faq"><h2>Questions fréquentes</h2>
+<details><summary>Comment participer à la bêta ?</summary><p>Écris à <a href="mailto:366.ephemeride@gmail.com">366.ephemeride@gmail.com</a>. Dès qu’une version externe sera disponible et qu’une place sera libre, tu pourras recevoir une invitation à installer 366 avec TestFlight.</p></details>
+<details><summary>Faut-il créer un compte dans 366 ?</summary><p>Non. Tes points et tes préférences restent sur ton iPhone. Les notifications sont facultatives.</p></details>
+<details><summary>Peut-on lire les articles hors connexion ?</summary><p>Les journées déjà chargées restent consultables tant qu’elles sont en cache. Les nouvelles dates et les articles complets sur Wikipédia nécessitent une connexion.</p></details>
+</section>
+</main>
+<footer><a class="brand" href="./">366<span>.</span></a><a href="assistance.html">Assistance</a><a href="confidentialite.html">Confidentialité</a><a href="mailto:366.ephemeride@gmail.com">Contact</a></footer>
+<script>
+const controls = document.querySelector('#controls');
+const screenImage = document.querySelector('#screen');
+const descriptions = [screenImage.alt, 'Choix d’une date dans le calendrier', 'Points, série et grades de visite', 'Fiche détaillée d’un événement'];
+controls.hidden = false;
+Array.from(controls.children).forEach((button, index) => {
+  button.addEventListener('click', () => {
+    screenImage.src = 'images/0' + (index + 1) + '-' + button.textContent + '.png';
+    screenImage.alt = descriptions[index];
+    for (const item of controls.children) item.setAttribute('aria-pressed', String(item === button));
+  });
+});
+</script>
+</body></html>
